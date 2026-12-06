@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Birthday My Love! 7 Desember ❤️</title>
+  <title>Happy Birthday Abdul Latif Hidayatulloh! 7 Desember ❤️</title>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -134,7 +134,7 @@
 
     h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 2.1rem;
+      font-size: 2rem;
       line-height: 1.25;
       background: linear-gradient(to right, #fff, #fecdd3, #fda4af);
       -webkit-background-clip: text;
@@ -272,3 +272,265 @@
       box-shadow: 0 0 16px #facc15, 0 0 30px #fb923c;
       animation: flicker 0.6s infinite alternate;
       transition: opacity 0.4s, transform 0.4s;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0);
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      100% { transform: translateX(-50%) scale(1.1) rotate(2deg); }
+    }
+
+    .cake-top {
+      position: absolute;
+      top: 46px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 105px;
+      height: 32px;
+      background: #fda4af;
+      border-radius: 12px 12px 4px 4px;
+      z-index: 2;
+      box-shadow: inset 0 -5px 0 #f43f5e;
+    }
+
+    .cake-bottom {
+      position: absolute;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 132px;
+      height: 40px;
+      background: #ffe4e6;
+      border-radius: 8px 8px 14px 14px;
+      box-shadow: inset 0 -7px 0 #fecdd3;
+    }
+
+    .wish-status {
+      font-size: 0.88rem;
+      color: #fde047;
+      font-weight: 600;
+      min-height: 22px;
+    }
+
+    .btn-surprise {
+      width: 100%;
+      background: linear-gradient(135deg, #f43f5e, #e11d48, #be123c);
+      color: #fff;
+      border: none;
+      padding: 15px 24px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(225, 29, 72, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-surprise:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(225, 29, 72, 0.6);
+    }
+
+    .secret-letter {
+      display: none;
+      margin-top: 20px;
+      padding: 22px 20px;
+      background: rgba(255, 241, 242, 0.1);
+      border: 1px solid rgba(253, 164, 175, 0.4);
+      border-radius: 18px;
+      text-align: left;
+      color: #ffe4e6;
+      line-height: 1.75;
+      font-size: 0.95rem;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    .secret-letter h3 {
+      font-family: 'Playfair Display', serif;
+      color: #fda4af;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .footer-note {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-bg" id="starfield"></div>
+
+  <div class="top-bar">
+    <div class="date-badge">✨ Spesial 7 Desember</div>
+    <button class="music-pill" id="musicBtn" onclick="toggleMusic()">🎵 Putar Lagu</button>
+  </div>
+
+  <div class="container">
+    <div class="glass-card">
+      <div class="subtitle-top">Happy Birthday, Abdul Latif Hidayatulloh</div>
+      <h1>Selamat Ulang Tahun! 🎉✨</h1>
+      <p class="intro-text">
+        Selamat ulang tahun, Abdul Latif Hidayatulloh! Semoga di usia yang baru ini semua impian, cita-cita, dan hal baik yang sedang kamu usahakan segera tercapai. Sehat selalu dan bahagia terus ya!
+      </p>
+      <div class="lyrics-quote">
+        "Kau adalah semua jawaban dari doa yang ku panjatkan..." ✨
+        <span>— Lagu spesial buat hari lahirmu</span>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <h2 class="section-title">Our Sweet Memories 📸</h2>
+      <p class="section-desc">Sentuh fotonya untuk kejutan kecil ✨</p>
+      <div class="polaroid-grid">
+        <div class="polaroid" onclick="miniConfetti()">
+          <img src="IMG_8066.jpeg" alt="Kenangan Bersama 1">
+          <div class="polaroid-caption">Always by your side 🤍</div>
+        </div>
+        <div class="polaroid" onclick="miniConfetti()">
+          <img src="IMG_8297.jpeg" alt="Kenangan Bersama 2">
+          <div class="polaroid-caption">My favorite person 🥰</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <h2 class="section-title">Make a Wish 🎂</h2>
+      <p class="section-desc">Pejamkan mata, ucapkan harapanmu untuk 7 Desember ini, lalu klik lilinnya!</p>
+      <div class="cake-box">
+        <div class="cake-wrapper" onclick="blowCandle()">
+          <div class="candle">
+            <div class="flame" id="candleFlame"></div>
+          </div>
+          <div class="cake-top"></div>
+          <div class="cake-bottom"></div>
+        </div>
+        <div class="wish-status" id="wishText">🕯️ Klik kue/lilin di atas untuk meniupnya</div>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <button class="btn-surprise" onclick="triggerCelebration()">Klik Kejutan 🎁</button>
+
+      <div id="message" class="secret-letter">
+        <h3>Untuk Abdul Latif Hidayatulloh 🤍</h3>
+        <p>
+          Semangat terus buat semua prosesnya ya. Jangan pernah merasa sendirian karena aku selalu dukung langkahmu dari dekat.
+        </p>
+        <br>
+        <p>
+          Terima kasih sudah ada di masa ini, nanti, dan masa indah lainnya! Selamat ulang tahun sekali lagi, sayang. 🥳🤍
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-note">Dibuat khusus dengan ❤️ untuk Abdul Latif Hidayatulloh • 7 Desember</div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="https://files.catbox.moe/w8m8z4.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const starfield = document.getElementById('starfield');
+    for (let i = 0; i < 45; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 3 + 1;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+      starfield.appendChild(star);
+    }
+
+    const music = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+
+    document.body.addEventListener('click', function startAudioOnFirstClick() {
+      if (music.paused) {
+        music.play().then(() => {
+          musicBtn.innerText = "⏸ Pause Lagu";
+        }).catch(() => {});
+      }
+      document.body.removeEventListener('click', startAudioOnFirstClick);
+    });
+
+    function toggleMusic() {
+      if (music.paused) {
+        music.play();
+        musicBtn.innerText = "⏸ Pause Lagu";
+      } else {
+        music.pause();
+        musicBtn.innerText = "🎵 Putar Lagu";
+      }
+    }
+
+    function miniConfetti() {
+      confetti({
+        particleCount: 45,
+        spread: 60,
+        origin: { y: 0.6 },
+        colors: ['#fb7185', '#fda4af', '#fde047', '#ffffff']
+      });
+    }
+
+    let candleBlown = false;
+    function blowCandle() {
+      const flame = document.getElementById('candleFlame');
+      const wishText = document.getElementById('wishText');
+      if (!candleBlown) {
+        flame.classList.add('out');
+        wishText.innerText = "Yeay! Semoga semua harapanmu terkabul ✨🤍";
+        candleBlown = true;
+        miniConfetti();
+      } else {
+        flame.classList.remove('out');
+        wishText.innerText = "🕯️ Lilin menyala lagi! Klik untuk tiup";
+        candleBlown = false;
+      }
+    }
+
+    function triggerCelebration() {
+      const msg = document.getElementById('message');
+      msg.style.display = 'block';
+      msg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      if (music.paused) {
+        music.play().then(() => {
+          musicBtn.innerText = "⏸ Pause Lagu";
+        }).catch(() => {});
+      }
+
+      var count = 200;
+      var defaults = { origin: { y: 0.7 } };
+
+      function fire(particleRatio, opts) {
+        confetti(Object.assign({}, defaults, opts, {
+          particleCount: Math.floor(count * particleRatio)
+        }));
+      }
+
+      fire(0.25, { spread: 26, startVelocity: 55 });
+      fire(0.2, { spread: 60 });
+      fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+      fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+      fire(0.1, { spread: 120, startVelocity: 45 });
+    }
+  </script>
+
+</body>
+</html>
