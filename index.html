@@ -145,7 +145,7 @@
     .intro-text {
       color: #cbd5e1;
       font-size: 0.96rem;
-      line-height: 1.7;
+      line-height: 1.75;
       margin-bottom: 18px;
     }
 
@@ -344,7 +344,7 @@
       border-radius: 18px;
       text-align: left;
       color: #ffe4e6;
-      line-height: 1.75;
+      line-height: 1.8;
       font-size: 0.95rem;
       animation: fadeIn 0.6s ease-out;
     }
@@ -352,8 +352,12 @@
     .secret-letter h3 {
       font-family: 'Playfair Display', serif;
       color: #fda4af;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       font-size: 1.2rem;
+    }
+
+    .secret-letter p + p {
+      margin-top: 12px;
     }
 
     @keyframes fadeIn {
@@ -383,7 +387,7 @@
       <div class="subtitle-top">Happy Birthday, Abdul Latif Hidayatulloh</div>
       <h1>Selamat Ulang Tahun! 🎉✨</h1>
       <p class="intro-text">
-        Selamat ulang tahun, Abdul Latif Hidayatulloh! Semoga di usia yang baru ini semua impian, cita-cita, dan hal baik yang sedang kamu usahakan segera tercapai. Sehat selalu dan bahagia terus ya!
+        Selamat ulang tahun, Abdul Latif Hidayatulloh. Di hari istimewa 7 Desember ini, semoga langkahmu selalu dimudahkan, hatimu tetap tenang di tengah kesibukan belajar dan berjuang, dan setiap usaha yang sedang kamu kejar pelan-pelan membuahkan hasil terbaik.
       </p>
       <div class="lyrics-quote">
         "Kau adalah semua jawaban dari doa yang ku panjatkan..." ✨
@@ -427,11 +431,13 @@
       <div id="message" class="secret-letter">
         <h3>Untuk Abdul Latif Hidayatulloh 🤍</h3>
         <p>
-          Semangat terus buat semua prosesnya ya. Jangan pernah merasa sendirian karena aku selalu dukung langkahmu dari dekat.
+          Semangat terus ya belajar dan latihannya buat CPNS. Aku tahu prosesnya tidak selalu ringan, banyak soal yang bikin kepala penat dan waktu yang harus dibagi-bagi, tapi aku percaya dengan kegigihan dan niat baikmu. Semoga dimudahkan memahaminya, diberi ketenangan saat ujian, dan dilancarkan sampai lolos menjadi bagian dari cita-citamu.
         </p>
-        <br>
         <p>
-          Terima kasih sudah ada di masa ini, nanti, dan masa indah lainnya! Selamat ulang tahun sekali lagi, sayang. 🥳🤍
+          Di sela-sela perjuanganmu itu, aku juga selalu menyertakan doa yang sama untuk kita berdua: semoga hubungan kita terus dijaga, saling menguatkan dalam suka maupun duka, tetap langgeng sampai waktunya tiba, dan kelak bisa melangkah ke jenjang pernikahan yang penuh berkah serta ridha-Nya.
+        </p>
+        <p>
+          Terima kasih sudah hadir dan bertahan di masa ini, nanti, dan masa indah lainnya. Selamat ulang tahun sekali lagi, sayang. Sehat selalu dan bahagia terus ya. 🥳🤍
         </p>
       </div>
     </div>
@@ -439,8 +445,8 @@
     <div class="footer-note">Dibuat khusus dengan ❤️ untuk Abdul Latif Hidayatulloh • 7 Desember</div>
   </div>
 
-  <audio id="bgMusic" loop>
-    <source src="https://files.catbox.moe/w8m8z4.mp3" type="audio/mpeg">
+  <audio id="bgMusic" loop preload="auto">
+    <source src="Nuca_-_Masa_ini_Nanti_dan_Masa_Indah_Lainnya_(mp3.pm).mp3" type="audio/mpeg">
   </audio>
 
   <script>
@@ -460,19 +466,23 @@
     const music = document.getElementById('bgMusic');
     const musicBtn = document.getElementById('musicBtn');
 
+    function playAudioSafely() {
+      if (!music) return;
+      music.play().then(() => {
+        musicBtn.innerText = "⏸ Pause Lagu";
+      }).catch(() => {});
+    }
+
     document.body.addEventListener('click', function startAudioOnFirstClick() {
       if (music.paused) {
-        music.play().then(() => {
-          musicBtn.innerText = "⏸ Pause Lagu";
-        }).catch(() => {});
+        playAudioSafely();
       }
       document.body.removeEventListener('click', startAudioOnFirstClick);
     });
 
     function toggleMusic() {
       if (music.paused) {
-        music.play();
-        musicBtn.innerText = "⏸ Pause Lagu";
+        playAudioSafely();
       } else {
         music.pause();
         musicBtn.innerText = "🎵 Putar Lagu";
@@ -494,7 +504,7 @@
       const wishText = document.getElementById('wishText');
       if (!candleBlown) {
         flame.classList.add('out');
-        wishText.innerText = "Yeay! Semoga semua harapanmu terkabul ✨🤍";
+        wishText.innerText = "Yeay! Semoga lolos CPNS & semua harapanmu terkabul ✨🤍";
         candleBlown = true;
         miniConfetti();
       } else {
@@ -510,9 +520,7 @@
       msg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
       if (music.paused) {
-        music.play().then(() => {
-          musicBtn.innerText = "⏸ Pause Lagu";
-        }).catch(() => {});
+        playAudioSafely();
       }
 
       var count = 200;
